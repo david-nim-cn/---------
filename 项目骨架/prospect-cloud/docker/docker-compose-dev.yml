@@ -1,0 +1,149 @@
+version: '3.8'
+
+services:
+  # MySQL数据库
+  mysql:
+    image: mysql:8.0
+    container_name: prospect-mysql
+    restart: always
+    environment:
+      MYSQL_ROOT_PASSWORD: root
+      MYSQL_DATABASE: prospect
+      TZ: Asia/Shanghai
+    ports:
+      - "3306:3306"
+    volumes:
+      - mysql-data:/var/lib/mysql
+      - ./database/scripts:/docker-entrypoint-initdb.d
+    command:
+      - --character-set-server=utf8mb4
+      - --collation-server=utf8mb4_unicode_ci
+      - --default-authentication-plugin=mysql_native_password
+    networks:
+      - prospect-network
+
+  # PostgreSQL数据库（可选，用于GIS功能）
+  postgres:
+    image: postgis/postgis:15-3.3-alpine
+    container_name: prospect-postgres
+    restart: always
+    environment:
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: postgres
+      POSTGRES_DB: prospect_gis
+      TZ: Asia/Shanghai
+    ports:
+      - "5432:5432"
+    volumes:
+      - postgres-data:/var/lib/postgresql/data
+    networks:
+      - prospect-network
+
+  # Redis
+  redis:
+    image: redis:7-alpine
+    container_name: prospect-redis
+    restart: always
+    ports:
+      - "6379:6379"
+    volumes:
+      - redis-data:/data
+    command: redis-server --appendonly yes --requirepass redis123
+    networks:
+      - prospect-network
+
+  # RabbitMQ（可选，用于消息队列）
+  rabbitmq:
+    image: rabbitmq:3.12-management-alpine
+    container_name: prospect-rabbitmq
+    restart: always
+    environment:
+      RABBITMQ_DEFAULT_USER: admin
+      RABBITMQ_DEFAULT_PASS: admin123
+      TZ: Asia/Shanghai
+    ports:
+      - "5672:5672"
+      - "15672:15672"  # 管理界面
+    volumes:
+      - rabbitmq-data:/var/lib/rabbitmq
+    networks:
+      - prospect-network
+
+  # MinIO（对象存储，用于替代阿里云OSS）
+  minio:
+    image: minio/minio:latest
+    container_name: prospect-minio
+    restart: always
+    environment:
+      MINIO_ROOT_USER: minioadmin
+      MINIO_ROOT_PASSWORD: minioadmin
+      TZ: Asia/Shanghai
+    ports:
+      - "9000:9000"
+      - "9001:9001"  # Console
+    volumes:
+      - minio-data:/data
+    command: server /data --console-address ":9001"
+    networks:
+      - prospect-network
+
+  # Elasticsearch（可选，用于全文检索）
+  elasticsearch:
+    image: elasticsearch:8.12.0
+    container_name: prospect-elasticsearch
+    restart: always
+    environment:
+      - discovery.type=single-node
+      - "ES_JAVA_OPTS=-Xms512m -Xmx512m"
+      - xpack.security.enabled=false
+    ports:
+      - "9200:9200"
+    volumes:
+      - elasticsearch-data:/usr/share/elasticsearch/data
+    networks:
+      - prospect-network
+
+  # Camunda（工作流引擎）
+  camunda:
+    image: camunda/zeebe:8.4.0
+    container_name: prospect-camunda
+    restart: always
+    environment:
+      - ZEEBE_BROKER_EXPORTERS_ENABLED=DEBUG
+    ports:
+      - "26500:26500"
+      - "9600:9600"
+    volumes:
+      - camunda-data:/usr/local/zeebe/data
+    networks:
+      - prospect-network
+
+  # Zipkin（链路追踪，可选）
+  zipkin:
+    image: openzipkin/zipkin:latest
+    container_name: prospect-zipkin
+    restart: always
+    ports:
+      - "9411:9411"
+    networks:
+      - prospect-network
+
+volumes:
+  mysql-data:
+    driver: local
+  postgres-data:
+    driver: local
+  redis-data:
+    driver: local
+  rabbitmq-data:
+    driver: local
+  minio-data:
+    driver: local
+  elasticsearch-data:
+    driver: local
+  camunda-data:
+    driver: local
+
+networks:
+  prospect-network:
+    driver: bridge

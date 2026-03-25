@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project xmlns="http://maven.apache.org/POM/4.0.0"
+         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://maven.apache.org/POM/4.0.0
+         https://maven.apache.org/xsd/maven-4.0.0.xsd">
+    <modelVersion>4.0.0</modelVersion>
+
+    <parent>
+        <groupId>com.luwei</groupId>
+        <artifactId>prospect-cloud</artifactId>
+        <version>1.0.0</version>
+    </parent>
+
+    <artifactId>prospect-common</artifactId>
+    <packaging>pom</packaging>
+    <name>Prospect Common</name>
+    <description>公共组件父模块</description>
+
+    <modules>
+        <module>prospect-common-security</module>
+        <module>prospect-common-web</module>
+        <module>prospect-common-cache</module>
+        <module>prospect-common-orm</module>
+        <module>prospect-common-utils</module>
+        <module>prospect-common-file</module>
+    </modules>
+</project>

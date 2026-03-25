@@ -1,0 +1,65 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project xmlns="http://maven.apache.org/POM/4.0.0"
+         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://maven.apache.org/POM/4.0.0
+         https://maven.apache.org/xsd/maven-4.0.0.xsd">
+    <modelVersion>4.0.0</modelVersion>
+
+    <parent>
+        <groupId>com.luwei</groupId>
+        <artifactId>prospect-modules</artifactId>
+        <version>1.0.0</version>
+    </parent>
+
+    <artifactId>prospect-vidicon</artifactId>
+    <packaging>jar</packaging>
+
+    <name>Prospect Vidicon Module</name>
+    <description>监控设备管理模块</description>
+
+    <dependencies>
+        <!-- 公共Web组件 -->
+        <dependency>
+            <groupId>com.luwei</groupId>
+            <artifactId>prospect-common-web</artifactId>
+        </dependency>
+
+        <!-- 公共安全组件 -->
+        <dependency>
+            <groupId>com.luwei</groupId>
+            <artifactId>prospect-common-security</artifactId>
+        </dependency>
+
+        <!-- 公共ORM组件 -->
+        <dependency>
+            <groupId>com.luwei</groupId>
+            <artifactId>prospect-common-orm</artifactId>
+        </dependency>
+
+        <!-- MyBatis-Plus -->
+        <dependency>
+            <groupId>com.baomidou</groupId>
+            <artifactId>mybatis-plus-spring-boot3-starter</artifactId>
+        </dependency>
+
+        <!-- 萤石云SDK -->
+        <dependency>
+            <groupId>com.generszt.iot</groupId>
+            <artifactId>ys7-sdk</artifactId>
+            <version>1.0.0</version>
+        </dependency>
+
+        <!-- HTTP客户端（调用视频云API） -->
+        <dependency>
+            <groupId>org.springframework.boot</groupId>
+            <artifactId>spring-boot-starter-webflux</artifactId>
+        </dependency>
+
+        <!-- Lombok -->
+        <dependency>
+            <groupId>org.projectlombok</groupId>
+            <artifactId>lombok</artifactId>
+            <optional>true</optional>
+        </dependency>
+    </dependencies>
+</project>
